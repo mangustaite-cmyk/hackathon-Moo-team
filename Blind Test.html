@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Test</title>
+<meta name="claude:search" content="Blind Test is a phone game for testing campaign content before launch. Testers pass one phone around, see TikTok, Instagram, billboard slogan and shop posts one at a time, guess whether AI or a human made each one, and like or skip it. A brand results screen sorts the AI versions into a 2x2 jagged-frontier grid and flags confirmation bias in the plan. Works like a swipe quiz or a blind taste test for marketing content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quick, cheeky game for students; a clear lab report for the brand team
+   IDEA: a phone feed you play through, then a sorting board for the marketers
+   PICTURE: each post drawn like its real format: TikTok, Instagram, billboard, shop
+   COLOUR and TYPE: white ground, deep ink, one electric blue accent; Archivo wide and heavy
+   LAYOUT: one phone-width column, big stacked tap targets, footer on every screen */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fb,#0b0c15);--card:light-dark(#fff,#161929);--ink:light-dark(#0e1020,#f1f2fb);--mute:light-dark(#585d78,#a2a7c4);--line:light-dark(#dfe2f0,#2a2e45);--acc:light-dark(#2b38ff,#7c87ff);--on:light-dark(#fff,#0b0c15);--tint:light-dark(#e7e9ff,#1b2050);--ok:light-dark(#0c7a41,#5ad992);--okb:light-dark(#e2f6ea,#0f2a1c);--warn:light-dark(#8f4500,#ffb35c);--warnb:light-dark(#fff0dc,#2f1e08);--bad:light-dark(#c4202b,#ff7b83);--badb:light-dark(#ffe3e4,#30131a);--yel:light-dark(#fff5d1,#2b260d);--brand:#2b38ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
+.view{max-width:460px;margin:0 auto;min-height:100dvh;padding:16px 16px 0;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{font-stretch:125%;font-weight:850}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:60px;width:100%;border-radius:18px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:19px;padding:12px 18px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tag{align-self:flex-start;margin:0;background:var(--tint);color:var(--acc);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+.foot{margin-top:auto;padding:18px 0 22px;text-align:center;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="can" viewBox="0 0 60 110"><rect x="7" y="9" width="46" height="96" rx="9" fill="currentColor"/><ellipse cx="30" cy="10" rx="21" ry="5" fill="#c9ccd8"/><rect x="7" y="40" width="46" height="32" fill="#fff"/><text x="30" y="61" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#111">VOLTI</text><rect x="12" y="14" width="5" height="86" rx="2.5" fill="#fff" opacity=".2"/><circle cx="22" cy="88" r="3" fill="#fff" opacity=".55"/><circle cx="31" cy="96" r="2" fill="#fff" opacity=".45"/><circle cx="42" cy="26" r="2.5" fill="#fff" opacity=".5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.4-4.5-9.3-9C1.4 8.3 3.4 4.8 6.9 4.8c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.7-1.9 4.5-9.3 9-9.3 9z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.2 20.4l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3.5 2.5 10.6l7.6 2.8 2.8 7.6 8.6-17.5zM10.1 13.4l5.2-5.2"/></symbol>
+</defs></svg>
+
+<main id="v-start" class="view">
+<style>
+.hero h1{font-size:clamp(46px,14vw,62px);margin-top:4px}
+.hero p{margin:10px 0 0;color:var(--mute)}
+.fan{position:relative;height:214px}
+.fan i{position:absolute;left:50%;top:16px;width:120px;height:172px;margin-left:-60px;border-radius:18px;box-shadow:0 12px 28px rgb(10 12 40/.22);display:grid;place-items:center;font-style:normal}
+.fan .f1{background:radial-gradient(circle at 50% 35%,#262a52,#050507 75%);color:#fff;transform:translateX(-80px) rotate(-12deg);font-size:22px}
+.fan .f2{background:#fff;border:1px solid #e3e4ee;transform:translateX(80px) rotate(10deg);align-content:start;padding:12px;gap:8px}
+.fan .f2 b{display:block;width:96px;height:84px;border-radius:8px;background:linear-gradient(160deg,#d9f99d,#a5f3fc)}
+.fan .f2 s{display:block;width:80px;height:7px;border-radius:4px;background:#e3e4ee}
+.fan .f3{background:var(--brand);color:#fff;transform:rotate(-2deg);font:900 25px/1 Archivo,sans-serif;font-stretch:80%;text-transform:uppercase;text-align:center;border:5px solid #0e1020}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:16px}
+.steps li{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:14px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;gap:6px}
+.steps li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:800;font-size:15px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);font-size:14px}
+.go{display:grid;gap:12px}
+.go.big .btn{min-height:70px;font-size:21px}
+.count{margin:-4px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+</style>
+<p class="tag">Volti spring launch · pre-launch test</p>
+<div class="hero">
+<h1>Blind Test</h1>
+<p>Gen Z testers guess which posts AI made, before the campaign goes live.</p>
+</div>
+<div class="fan" aria-hidden="true"><i class="f1">▶</i><i class="f2"><b></b><s></s><s></s></i><i class="f3">AI or<br>human?</i></div>
+<ol class="steps" aria-label="Steps">
+<li><b>1</b>Test with users</li>
+<li><b>2</b>Jagged frontier</li>
+<li><b>3</b>Bias check</li>
+</ol>
+<div class="go big">
+<button class="btn pri" data-go="test">I'm a tester</button>
+<button class="btn" data-go="res">Brand results</button>
+</div>
+<p class="count" id="s-count"></p>
+<footer class="foot">Example data · invented brand</footer>
+</main>
+
+<main id="v-test" class="view" hidden>
+<style>
+.tbar{display:flex;align-items:center;gap:8px}
+.who{flex:1;line-height:1.2}.who b{display:block;font-size:17px}.who small{color:var(--mute);font-size:14px}
+.link{background:none;border:0;min-height:44px;padding:8px 6px;color:var(--mute);font-weight:700;font-size:15px}
+.pts{background:var(--acc);color:var(--on);border-radius:99px;padding:8px 16px;font-size:16px;font-weight:700;white-space:nowrap}
+.pts b{font-size:21px;font-weight:900}
+.prog{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:-6px}
+.prog i{height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--acc)}
+.stage{position:relative;display:flex;min-height:clamp(300px,calc(100dvh - 410px),560px)}
+#t-card{flex:1;display:flex}
+.pc{flex:1;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgb(10 12 40/.16);animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.fb{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-weight:850;font-stretch:115%;font-size:clamp(28px,9vw,38px);line-height:1.15;animation:pop .2s ease-out}
+.fb.ok{background:rgb(12 122 65/.95)}.fb.no{background:rgb(196 32 43/.95)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.ctl{display:grid;gap:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:19px}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chips span{font-size:14px;color:var(--mute)}
+.chip{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--card);padding:6px 14px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--tint);color:var(--acc)}
+/* TikTok */
+.tt{background:radial-gradient(120% 80% at 50% 32%,#252a55,#050507 72%);color:#fff;padding:12px 14px 16px}
+.tt-top{display:flex;justify-content:center;gap:18px;font-size:14px;color:rgb(255 255 255/.6)}.tt-top b{color:#fff;border-bottom:2px solid #fff}
+.tt-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:14px 2px;text-align:center}
+.play{width:60px;height:60px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center;font-size:24px;padding-left:4px}
+.tt-txt{margin:0;font-weight:800;font-size:clamp(21px,6.2vw,27px);line-height:1.6}
+.tt-txt span{background:#fff;color:#000;padding:.1em .4em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tt-bot{display:flex;align-items:flex-end;gap:12px}
+.tt-info{flex:1;font-size:14px;line-height:1.35}.tt-info p{margin:4px 0}.tt-info small{font-size:13px;opacity:.8}
+.rail{display:grid;gap:16px}.rail svg{width:28px;height:28px;fill:#fff}
+/* Instagram */
+.ig{background:#fff;color:#111;border:1px solid #e6e6ee}
+.ig header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-style:normal;box-shadow:0 0 0 2px #fff,0 0 0 4px #ff4fa3}
+.ig header div{flex:1;line-height:1.2;font-size:14px}.ig header small{display:block;color:#6b6b78;font-size:13px}
+.ig-img{flex:1;min-height:130px;background:linear-gradient(160deg,#d9f99d,#a5f3fc);display:flex;align-items:center;justify-content:center;gap:6px}
+.ig-img .can{height:108px;width:60px;color:var(--brand)}.ig-img .can+.can{height:92px;transform:rotate(8deg)}
+.ig-act{display:flex;gap:16px;padding:10px 12px 4px}.ig-act svg{width:25px;height:25px;fill:none;stroke:#111;stroke-width:1.8;stroke-linejoin:round}
+.ig p{margin:0;padding:4px 12px 14px;font-size:15px;line-height:1.45}
+/* Billboard */
+.bb{background:linear-gradient(#b9d8ff,#eef5ff 72%,#d4d9c6 72%);justify-content:center;padding:18px 14px 0}
+.board{background:var(--brand);border:6px solid #0e1020;border-radius:8px;padding:18px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 0 rgb(0 0 0/.15)}
+.board p{flex:1;margin:0;color:#fff;font-weight:900;font-stretch:78%;text-transform:uppercase;font-size:clamp(28px,8.4vw,40px);line-height:1}
+.bb-side{display:grid;justify-items:center;gap:4px;color:#fff;font-weight:900;font-size:13px}.bb-side .can{height:78px;width:44px;color:#0e1020}
+.legs{display:flex;justify-content:space-around;width:60%;margin:0 auto}.legs i{width:10px;height:64px;background:#2a2d3a}
+/* Shop */
+.shop{background:#fff;color:#111;border:1px solid #e6e6ee}
+.shop-img{background:#f1f2f6;display:grid;place-items:center;padding:14px;min-height:128px;flex:1}.shop-img .can{height:108px;width:60px;color:var(--brand)}
+.shop-body{padding:14px 16px 16px;display:grid;gap:10px}
+.shop-head{display:flex;align-items:flex-start;gap:10px}.shop-head div{flex:1;line-height:1.25}.shop-head b{font-size:17px}.shop-head small{display:block;color:#666;font-size:13px}
+.price{font-weight:850;font-size:20px;white-space:nowrap}
+.shop p{margin:0;font-size:15px;line-height:1.5;color:#333}
+.cart{display:block;text-align:center;background:#111;color:#fff;border-radius:12px;padding:12px;font-weight:800;font-size:15px}
+</style>
+<header class="tbar">
+<button class="link" id="t-exit">← Exit</button>
+<div class="who"><b id="t-who">Tester 1</b><small id="t-pos">Post 1 of 8</small></div>
+<span class="pts" id="t-pts" aria-live="polite"><b>0</b> pts</span>
+</header>
+<div class="prog" id="t-prog" aria-hidden="true"></div>
+<div class="stage">
+<div id="t-card"></div>
+<div class="fb" id="t-fb" role="status" hidden></div>
+</div>
+<div class="ctl" id="t-ctl">
+<div class="pair" role="group" aria-label="Who made it?">
+<button class="opt" data-g="ai" aria-pressed="false">🤖 AI</button>
+<button class="opt" data-g="human" aria-pressed="false">🙋 Human</button>
+</div>
+<div class="pair" role="group" aria-label="Your reaction">
+<button class="opt" data-l="1" aria-pressed="false">❤️ Like</button>
+<button class="opt" data-l="0" aria-pressed="false">✕ Skip</button>
+</div>
+<div class="chips" role="group" aria-label="Reasons, optional">
+<span>Why? (optional)</span>
+<button class="chip" data-r="0" aria-pressed="false">Feels fake</button>
+<button class="chip" data-r="1" aria-pressed="false">Too perfect</button>
+<button class="chip" data-r="2" aria-pressed="false">Relatable</button>
+<button class="chip" data-r="3" aria-pressed="false">Funny</button>
+</div>
+<button class="btn pri" id="t-next" disabled>Next</button>
+</div>
+<footer class="foot">Example data · invented brand</footer>
+</main>
+
+<main id="v-end" class="view" hidden>
+<style>
+.end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.end .tag{align-self:center}
+.ring{display:block;width:min(64vw,230px);margin:0 auto}
+.end h2{font-size:clamp(26px,7.4vw,34px)}
+.end p{margin:0;color:var(--mute)}
+</style>
+<section class="end">
+<p class="tag" id="e-tag">Tester done</p>
+<svg class="ring" id="e-ring" viewBox="0 0 120 120" role="img"></svg>
+<h2 id="e-line"></h2>
+<p id="e-note"></p>
+<div class="go">
+<button class="btn pri" data-go="test">Next tester</button>
+<button class="btn" data-go="res">Brand results</button>
+</div>
+</section>
+<footer class="foot">Example data · invented brand</footer>
+</main>
+
+<main id="v-res" class="view" hidden>
+<style>
+.rhead{display:flex;align-items:center;gap:6px;margin-left:-6px}
+.rhead h1{font-size:clamp(30px,9vw,40px)}
+.sub{margin:-8px 0 0;color:var(--mute);font-size:15px}
+.sec{display:grid;gap:10px}
+.sec>h2{font-size:21px;font-stretch:110%}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px}
+.plan p{margin:0;font-weight:700;font-size:18px;line-height:1.3}
+.plan p b{color:var(--acc);font-weight:900;white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.cells i{height:12px;border-radius:4px;background:var(--line)}.cells i.on{background:var(--acc)}
+.alert{border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.4}
+.alert.warn{background:var(--warnb);color:var(--warn);border:2px solid #f28c1b}
+.alert.good{background:var(--okb);color:var(--ok);border:2px solid currentColor}
+.fr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fr .ch{font-size:14px;font-weight:800;text-align:center;color:var(--mute)}
+.fr .rh{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;justify-self:center;font-size:14px;font-weight:800;color:var(--mute)}
+.bx{border-radius:16px;padding:12px;min-height:136px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.bx h3{font-size:15px;line-height:1.25;font-weight:800}
+.bx.make{background:var(--okb)}.bx.label{background:var(--tint)}.bx.draft{background:var(--yel)}.bx.soul{background:var(--badb)}
+.pchip{background:var(--card);border-radius:10px;padding:5px 9px;font-size:14px;font-weight:700;line-height:1.25;box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.none{color:var(--mute);font-size:14px}
+.note{margin:0;font-size:14px;color:var(--mute)}
+.part{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.part h3{font-size:18px;font-weight:800}
+.part .vd{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.part .st{margin:0;font-size:15px;line-height:1.5}
+.seg{display:inline-block}
+.confirm{background:var(--badb);border-radius:16px;padding:14px;display:grid;gap:10px}
+.confirm p{margin:0;font-weight:700;color:var(--bad)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:24px 18px;text-align:center;display:grid;gap:12px}
+.empty h2{font-size:24px}.empty p{margin:0;color:var(--mute)}
+.empty .link{color:var(--acc)}
+</style>
+<header class="rhead">
+<button class="link" data-go="start" aria-label="Back to start">←</button>
+<h1>Brand results</h1>
+</header>
+<p class="sub" id="r-sub"></p>
+<div id="r-body">
+<div class="sec" style="margin-bottom:22px">
+<h2>Bias check</h2>
+<div class="plan" id="r-bias"></div>
+</div>
+<div class="sec" style="margin-bottom:22px">
+<h2>Jagged frontier: the AI versions</h2>
+<div class="fr" id="r-grid"></div>
+<p class="note">Spotted = more than half of testers said AI. Liked = more than half tapped Like.</p>
+</div>
+<div class="sec" style="margin-bottom:22px">
+<h2>Part by part</h2>
+<div class="sec" id="r-parts"></div>
+</div>
+<div class="sec">
+<button class="btn" id="r-reset">Start a new test</button>
+<div class="confirm" id="r-confirm" hidden>
+<p id="r-confirm-txt">Clear all answers? This can't be undone.</p>
+<button class="btn danger" id="r-yes">Yes, clear all answers</button>
+<button class="btn" id="r-no">Cancel</button>
+</div>
+</div>
+</div>
+<div class="empty" id="r-empty" hidden>
+<h2>No answers yet</h2>
+<p>Pass the phone to your first tester. Results fill in after every post.</p>
+<button class="btn pri" data-go="test">I'm a tester</button>
+<button class="link" id="r-load">Load example answers</button>
+</div>
+<footer class="foot">Example data · invented brand</footer>
+</main>
+
+<script>
+{
+const KEY = 'volti-blind-test-v1';
+const PLAN = 3;
+const SEED_N = 12;
+const REASONS = ['Feels fake', 'Too perfect', 'Relatable', 'Funny'];
+const PARTS = [
+  {id: 'tt', name: 'TikTok video hook', fmt: 'tiktok'},
+  {id: 'ig', name: 'Instagram caption', fmt: 'ig'},
+  {id: 'sl', name: 'Slogan', fmt: 'slogan'},
+  {id: 'pd', name: 'Product description', fmt: 'shop'}
+];
+// Example content, written for the invented brand Volti. "ai" marks the AI-made version.
+const POSTS = [
+  {id: 'tt1', part: 'tt', ai: true,  text: 'POV: you found the ultimate study companion ✨ Unlock laser focus with Volti', cap: 'Elevate every study session 💡 #StudyTok #Focus #Volti', sound: 'Upbeat Motivation (royalty free)'},
+  {id: 'tt2', part: 'tt', ai: false, text: 'me at 2am thinking a can of tea will write my thesis', cap: 'update: it did not write my thesis #studytok', sound: 'original sound · volti.tea'},
+  {id: 'ig1', part: 'ig', ai: false, text: "exam week survival kit: one library seat you guard with your life, 47 open tabs, one cold Volti. that's the post"},
+  {id: 'ig2', part: 'ig', ai: true,  text: 'Elevate your study sessions with Volti ✨ Our sparkling tea is crafted to fuel your focus, spark your creativity and keep you refreshed all day long. 🍃💡 #StudySmarter #VoltiVibes'},
+  {id: 'sl1', part: 'sl', ai: true,  text: 'Your focus, freshly brewed.'},
+  {id: 'sl2', part: 'sl', ai: false, text: 'Tastes like you finally started the essay.'},
+  {id: 'pd1', part: 'pd', ai: false, text: 'We started Volti in a student kitchen because coffee made us shaky and energy drinks made us sad. Green tea, lemon, mint, a little fizz. 40 mg caffeine, 3 g sugar. Best cold.'},
+  {id: 'pd2', part: 'pd', ai: true,  text: 'Light, lemony and gently sparkling. Green tea meets fresh mint and a squeeze of lemon, with 40 mg of natural caffeine and just 3 g of sugar per can. Crack one open cold for a clear-headed afternoon.'}
+];
+// Example answers from 12 invented testers: [said AI, liked, reason counts in REASONS order]
+const SEED = {
+  tt1: [10, 2, [7, 4, 0, 1]], tt2: [3, 9, [1, 0, 6, 5]],
+  ig1: [4, 8, [1, 1, 7, 3]],  ig2: [8, 3, [4, 6, 1, 0]],
+  sl1: [5, 5, [2, 5, 2, 0]],  sl2: [3, 7, [0, 0, 3, 6]],
+  pd1: [3, 6, [0, 0, 5, 4]],  pd2: [4, 8, [1, 2, 4, 1]]
+};
+const BOXES = {
+  label: "🏷️ AI can make it, say it's AI",
+  make: '✅ AI can make it',
+  soul: '🚫 Soulless zone: people must lead',
+  draft: '✏️ AI drafts, a person rewrites'
+};
+const byId = Object.fromEntries(POSTS.map(p => [p.id, p]));
+const partOf = id => PARTS.find(x => x.id === id);
+const $ = s => document.querySelector(s);
+
+function seed() {
+  const out = [];
+  POSTS.forEach((p, k) => {
+    const [sa, lk, rc] = SEED[p.id];
+    for (let i = 0; i < SEED_N; i++) {
+      out.push({
+        t: i + 1, p: p.id,
+        g: (i * 5 + k * 3) % SEED_N < sa ? 'ai' : 'human',
+        l: (i * 7 + k * 5) % SEED_N < lk ? 1 : 0,
+        r: rc.map((c, m) => (i * 5 + k + m * 7) % SEED_N < c ? m : -1).filter(m => m >= 0)
+      });
+    }
+  });
+  return out;
+}
+
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !Array.isArray(S.answers)) S = {answers: seed(), example: true};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+save();
+
+const testerCount = () => new Set(S.answers.map(a => a.t)).size;
+
+/* ---------- views ---------- */
+const VIEWS = ['start', 'test', 'end', 'res'];
+function show(v) {
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+  window.scrollTo(0, 0);
+  if (v === 'start') renderStart();
+  if (v === 'res') renderResults();
+}
+function renderStart() {
+  const n = testerCount();
+  $('#s-count').textContent = n ? `${n} tester${n > 1 ? 's' : ''} so far` : 'No testers yet. Be the first.';
+}
+
+/* ---------- cards ---------- */
+const can = '<svg class="can" viewBox="0 0 60 110" aria-hidden="true"><use href="#can"/></svg>';
+const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+function cardHTML(p) {
+  const fmt = partOf(p.part).fmt;
+  if (fmt === 'tiktok') return `<article class="pc tt" aria-label="TikTok video">
+    <div class="tt-top"><span>Following</span><b>For You</b></div>
+    <div class="tt-mid"><span class="play" aria-hidden="true">▶</span><p class="tt-txt"><span>${p.text}</span></p></div>
+    <div class="tt-bot"><div class="tt-info"><b>@volti.tea</b><p>${p.cap}</p><small>♫ ${p.sound}</small></div>
+    <div class="rail">${icon('heart')}${icon('chat')}${icon('send')}</div></div></article>`;
+  if (fmt === 'ig') return `<article class="pc ig" aria-label="Instagram post">
+    <header><i class="av">V</i><div><b>volti.tea</b><small>Sponsored</small></div><span aria-hidden="true">•••</span></header>
+    <div class="ig-img">${can}${can}</div>
+    <div class="ig-act">${icon('heart')}${icon('chat')}${icon('send')}</div>
+    <p><b>volti.tea</b> ${p.text}</p></article>`;
+  if (fmt === 'slogan') return `<article class="pc bb" aria-label="Billboard slogan">
+    <div class="board"><p>${p.text}</p><div class="bb-side">${can}VOLTI</div></div>
+    <div class="legs"><i></i><i></i></div></article>`;
+  return `<article class="pc shop" aria-label="Shop product card">
+    <div class="shop-img">${can}</div>
+    <div class="shop-body"><div class="shop-head"><div><b>Volti Sparkling Tea</b><small>Lemon &amp; Mint · 330 ml can</small></div><span class="price">€1.79</span></div>
+    <p>${p.text}</p><span class="cart" aria-hidden="true">Add to basket</span></div></article>`;
+}
+
+/* ---------- tester run ---------- */
+let run = null, timer = 0;
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function startRun() {
+  clearTimeout(timer);
+  const t = S.answers.reduce((m, a) => Math.max(m, a.t), 0) + 1;
+  run = {t, order: shuffle(POSTS.map(p => p.id)), i: 0, pts: 0, ok: 0, g: null, l: null, r: new Set(), busy: false};
+  show('test');
+  renderCard();
+}
+function renderCard() {
+  const p = byId[run.order[run.i]];
+  $('#t-card').innerHTML = cardHTML(p);
+  $('#t-who').textContent = 'Tester ' + run.t;
+  $('#t-pos').textContent = `Post ${run.i + 1} of ${POSTS.length}`;
+  $('#t-prog').innerHTML = POSTS.map((_, k) => `<i class="${k < run.i ? 'on' : ''}"></i>`).join('');
+  $('#t-pts').innerHTML = `<b>${run.pts}</b> pts`;
+  run.g = null; run.l = null; run.r = new Set();
+  syncCtl();
+}
+function syncCtl() {
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === run.g));
+  document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', run.l !== null && +b.dataset.l === run.l));
+  document.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', run.r.has(+b.dataset.r)));
+  $('#t-next').disabled = run.busy || !run.g || run.l === null;
+}
+function next() {
+  if (run.busy || !run.g || run.l === null) return;
+  const p = byId[run.order[run.i]];
+  S.answers.push({t: run.t, p: p.id, g: run.g, l: run.l, r: [...run.r].sort()});
+  save();
+  const right = (run.g === 'ai') === p.ai;
+  if (right) { run.pts += 10; run.ok++; }
+  $('#t-pts').innerHTML = `<b>${run.pts}</b> pts`;
+  const fb = $('#t-fb');
+  fb.className = 'fb ' + (right ? 'ok' : 'no');
+  fb.textContent = right ? '✅ Right! +10' : '❌ Wrong, it was ' + (p.ai ? 'AI' : 'Human');
+  fb.hidden = false;
+  run.busy = true;
+  syncCtl();
+  timer = setTimeout(() => {
+    fb.hidden = true;
+    run.busy = false;
+    run.i++;
+    if (run.i < POSTS.length) renderCard(); else finish();
+  }, 1000);
+}
+function finish() {
+  const ok = run.ok, n = POSTS.length, C = 2 * Math.PI * 48, seg = C / n - 6;
+  let svg = '';
+  for (let i = 0; i < n; i++) {
+    svg += `<circle cx="60" cy="60" r="48" fill="none" stroke-width="13" style="stroke:var(${i < ok ? '--acc' : '--line'})" stroke-dasharray="${seg.toFixed(1)} ${C.toFixed(1)}" transform="rotate(${-90 + i * 360 / n + 3.6} 60 60)"/>`;
+  }
+  svg += `<text x="60" y="64" text-anchor="middle" font-size="34" font-weight="900" fill="currentColor">${ok}/${n}</text>`;
+  $('#e-ring').innerHTML = svg;
+  $('#e-ring').setAttribute('aria-label', `${ok} of ${n} correct`);
+  $('#e-tag').textContent = `Tester ${run.t} done`;
+  $('#e-line').textContent = `Your AI radar: ${ok} of ${n} correct · ${run.pts} points`;
+  $('#e-note').textContent = (ok >= 7 ? 'Sharp radar. AI rarely gets past you.' : ok >= 4 ? 'Not bad. A few AI posts slipped past you.' : "AI fooled you a few times. That's exactly why brands test first.") + ' Pass the phone to the next tester.';
+  show('end');
+}
+
+$('#t-ctl').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !run || run.busy) return;
+  if (b.id === 't-next') { next(); return; }
+  if (b.dataset.g) run.g = b.dataset.g;
+  else if (b.dataset.l) run.l = +b.dataset.l;
+  else if (b.dataset.r) { const m = +b.dataset.r; if (run.r.has(m)) run.r.delete(m); else run.r.add(m); }
+  syncCtl();
+});
+$('#t-exit').addEventListener('click', () => { clearTimeout(timer); run = null; $('#t-fb').hidden = true; show('start'); });
+
+/* ---------- brand results ---------- */
+function stats(p) {
+  const L = S.answers.filter(a => a.p === p.id);
+  const rc = [0, 0, 0, 0];
+  L.forEach(a => a.r.forEach(m => rc[m]++));
+  const max = Math.max(...rc);
+  return {n: L.length, said: L.filter(a => a.g === 'ai').length, liked: L.filter(a => a.l).length, top: max ? REASONS[rc.indexOf(max)] : 'none given'};
+}
+function renderResults() {
+  $('#r-confirm').hidden = true;
+  $('#r-reset').hidden = false;
+  const empty = !S.answers.length;
+  $('#r-body').hidden = empty;
+  $('#r-empty').hidden = !empty;
+  const n = testerCount();
+  $('#r-sub').textContent = empty ? 'Volti spring launch' : `Volti spring launch · ${n} tester${n > 1 ? 's' : ''}${S.example ? ' (example answers included)' : ''}`;
+  if (empty) return;
+
+  const rows = PARTS.map(part => {
+    const ai = POSTS.find(p => p.part === part.id && p.ai);
+    const hu = POSTS.find(p => p.part === part.id && !p.ai);
+    const sa = stats(ai), sh = stats(hu);
+    const spotted = sa.said > sa.n / 2, liked = sa.liked > sa.n / 2;
+    const box = !sa.n ? null : liked ? (spotted ? 'label' : 'make') : (spotted ? 'soul' : 'draft');
+    return {part, sa, sh, box};
+  });
+  const can = rows.filter(r => r.box === 'make' || r.box === 'label').length;
+  const total = PARTS.length;
+  const cells = k => `<div class="cells" aria-hidden="true">${PARTS.map((_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</div>`;
+  $('#r-bias').innerHTML = `<p>Volti's plan: AI makes <b>${PLAN} of ${total}</b> parts.</p>${cells(PLAN)}
+    <p>The test says: AI can make <b>${can} of ${total}</b>.</p>${cells(can)}
+    ${PLAN - can >= 2
+      ? '<div class="alert warn">⚠️ Confirmation bias: you planned more AI than testers accept. Plan from the test, not from what you hoped.</div>'
+      : '<div class="alert good">Your plan matches the test.</div>'}`;
+
+  const cell = k => {
+    const inBox = rows.filter(r => r.box === k);
+    return `<div class="bx ${k}"><h3>${BOXES[k]}</h3>${inBox.length ? inBox.map(r => `<span class="pchip">${r.part.name}</span>`).join('') : '<span class="none">No parts here</span>'}</div>`;
+  };
+  $('#r-grid').innerHTML = `<div></div><div class="ch">Spotted as AI</div><div class="ch">Not spotted</div>
+    <div class="rh">Liked</div>${cell('label')}${cell('make')}
+    <div class="rh">Skipped</div>${cell('soul')}${cell('draft')}`;
+
+  $('#r-parts').innerHTML = rows.map(r => `<article class="part"><h3>${r.part.name}</h3>
+    <p class="vd">${r.box ? BOXES[r.box] : 'No answers yet'}</p>
+    <p class="st"><span class="seg">AI version: spotted by ${r.sa.said} of ${r.sa.n}, liked by ${r.sa.liked} of ${r.sa.n}</span> · <span class="seg">Human version: liked by ${r.sh.liked} of ${r.sh.n}</span> · <span class="seg">Top reason: ${r.sa.top}</span></p></article>`).join('');
+}
+$('#r-reset').addEventListener('click', () => {
+  const n = testerCount();
+  $('#r-confirm-txt').textContent = `Clear all answers from ${n} tester${n > 1 ? 's' : ''}? This can't be undone.`;
+  $('#r-confirm').hidden = false;
+  $('#r-reset').hidden = true;
+});
+$('#r-no').addEventListener('click', () => { $('#r-confirm').hidden = true; $('#r-reset').hidden = false; });
+$('#r-yes').addEventListener('click', () => { S = {answers: [], example: false}; save(); renderResults(); window.scrollTo(0, 0); });
+$('#r-load').addEventListener('click', () => { S = {answers: seed(), example: true}; save(); renderResults(); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  if (b.dataset.go === 'test') startRun(); else show(b.dataset.go);
+});
+
+renderStart();
+}
+</script>
+</body>
+</html>
